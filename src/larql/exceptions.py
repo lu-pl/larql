@@ -15,6 +15,7 @@ lark.exceptions.LarkError
         ├── AnnotatedPathError(line, column)
         ├── DataVariableError(line, column, variable)
         ├── DeleteBlankNodeError(line, column, syntax)
+        ├── BlankNodeLabelScopeError(line, column, label)
         └── ...
 
 Generally, subclasses take structured parameters, pass them unchanged
@@ -174,4 +175,23 @@ class DeleteBlankNodeError(SPARQLConstraintError):
             "Expected no blank nodes in DELETE DATA, DELETE WHERE or DELETE templates "
             f"at line {self.line}, column {self.column}. "
             f"Got {self.syntax}."
+        )
+
+
+class BlankNodeLabelScopeError(SPARQLConstraintError):
+    """Exception for indicating blank node labels reused across label scopes."""
+
+    def __init__(self, line: int, column: int, label: str) -> None:
+        self.line = line
+        self.column = column
+        self.label = label
+
+        super().__init__(line, column, label)
+
+    def __str__(self) -> str:
+        return (
+            "Expected each blank node label in only one basic graph pattern, "
+            "WHERE clause or INSERT DATA operation "
+            f"at line {self.line}, column {self.column}. "
+            f"Got '{self.label}' in more than one."
         )

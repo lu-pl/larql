@@ -4,6 +4,7 @@ import lark
 
 from larql.exceptions import SPARQLSyntaxError
 from larql.validators.annotated_paths import AnnotatedPathValidator
+from larql.validators.blank_node_label_scope import BlankNodeLabelScopeValidator
 from larql.validators.codepoint_escapes import CodepointEscapeValidator
 from larql.validators.data_variables import DataVariableValidator
 from larql.validators.delete_blank_nodes import DeleteBlankNodeValidator
@@ -24,6 +25,7 @@ _validator = ConstraintValidator(
     AnnotatedPathValidator(),
     DataVariableValidator(),
     DeleteBlankNodeValidator(),
+    BlankNodeLabelScopeValidator(),
 )
 
 
