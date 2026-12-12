@@ -1,4 +1,5 @@
 from larql.exceptions import AnnotatedPathError as AnnotatedPathError
+from larql.exceptions import BlankNodeLabelScopeError as BlankNodeLabelScopeError
 from larql.exceptions import CodepointEscapeError as CodepointEscapeError
 from larql.exceptions import DataVariableError as DataVariableError
 from larql.exceptions import DeleteBlankNodeError as DeleteBlankNodeError
